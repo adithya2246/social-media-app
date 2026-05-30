@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>My Posts</title>
+
+<link rel="stylesheet"
+href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+
+My Posts
+
+</h1>
+
+<% posts.forEach(post=>{ %>
+
+<div class="card">
+
+<p>
+
+<%= post.content %>
+
+</p>
+
+<% if(post.image){ %>
+
+<img
+class="post-image"
+src="<%= post.image %>"
+>
+
+<% } %>
+
+<br><br>
+
+<a href="/edit-post/<%= post._id %>">
+
+Edit
+
+</a>
+
+|
+
+<a href="/delete/<%= post._id %>">
+
+Delete
+
+</a>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</body>
+</html>

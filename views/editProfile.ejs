@@ -1,0 +1,21 @@
+<h2>Edit Profile</h2>
+
+<form
+method="POST"
+action="/edit-profile"
+>
+
+<textarea
+name="bio"
+><%= user.bio %></textarea>
+
+<input
+name="profilePic"
+value="<%= user.profilePic %>"
+>
+
+<button>
+Save
+</button>
+
+</form>

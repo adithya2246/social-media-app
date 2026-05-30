@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Feed</title>
+
+<link rel="stylesheet"
+href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<h2>
+
+Welcome,
+<%= user.username %>
+
+</h2>
+
+<div>
+
+<a href="/feed">
+
+Feed
+
+</a>
+
+|
+
+<a href="/profile/<%= user._id %>">
+
+My Profile
+
+</a>
+
+|
+
+<a href="/my-posts">
+
+My Posts
+
+</a>
+
+|
+
+<a href="/logout">
+
+Logout
+
+</a>
+
+</div>
+
+</div>
+
+
+<!-- CREATE POST -->
+
+<div class="card">
+
+<h2>
+
+Create Post
+
+</h2>
+
+<form
+method="POST"
+action="/create"
+>
+
+<textarea
+name="content"
+rows="4"
+placeholder="What's on your mind?"
+required
+></textarea>
+
+<input
+type="text"
+name="image"
+placeholder="Optional Image URL"
+>
+
+<button type="submit">
+
+Post
+
+</button>
+
+</form>
+
+</div>
+
+
+
+<!-- POSTS FEED -->
+
+<% posts.forEach(post=>{ %>
+
+<div class="card">
+
+<h3>
+
+<a href="/profile/<%= post.user._id %>">
+
+<%= post.user.username %>
+
+</a>
+
+</h3>
+
+<p>
+
+<%= post.content %>
+
+</p>
+
+<small>
+
+<%= new Date(
+post.createdAt
+).toLocaleString() %>
+
+</small>
+
+
+<% if(post.image){ %>
+
+<img
+class="post-image"
+src="<%= post.image %>"
+alt="Post Image"
+>
+
+<% } %>
+
+
+<br><br>
+
+<p>
+
+❤️ Likes:
+
+<%= post.likes.length %>
+
+</p>
+
+<a href="/like/<%= post._id %>">
+
+Like / Unlike
+
+</a>
+
+
+
+<div class="actions">
+
+<a href="/edit-post/<%= post._id %>">
+
+Edit
+
+</a>
+
+|
+
+<a href="/delete/<%= post._id %>">
+
+Delete
+
+</a>
+
+</div>
+
+
+<hr>
+
+<h4>
+
+Comments
+
+</h4>
+
+
+<!-- COMMENTS -->
+
+<% comments.forEach(comment=>{ %>
+
+<% if(
+comment.post.toString()
+===
+post._id.toString()
+){ %>
+
+<div class="comment">
+
+<strong>
+
+<%= comment.user.username %>
+
+</strong>
+
+:
+
+<%= comment.text %>
+
+
+<% if(
+comment.user._id.toString()
+===
+user._id.toString()
+){ %>
+
+|
+
+<a href="/delete-comment/<%= comment._id %>">
+
+Delete
+
+</a>
+
+<% } %>
+
+</div>
+
+<% } %>
+
+<% }) %>
+
+
+<!-- ADD COMMENT -->
+
+<form
+method="POST"
+action="/comment/<%= post._id %>"
+>
+
+<input
+type="text"
+name="text"
+placeholder="Write comment..."
+required
+>
+
+<button type="submit">
+
+Comment
+
+</button>
+
+</form>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</body>
+</html>

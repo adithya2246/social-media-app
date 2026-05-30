@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Edit Post</title>
+
+<link rel="stylesheet"
+href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Edit Post</h2>
+
+<form
+method="POST"
+action="/edit-post/<%= post._id %>"
+>
+
+<textarea
+name="content"
+required
+><%= post.content %></textarea>
+
+<input
+name="image"
+value="<%= post.image %>"
+>
+
+<button>
+
+Update Post
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

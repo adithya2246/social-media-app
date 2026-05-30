@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Profile</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1><%= profileUser.username %></h1>
+
+<img
+class="profile-img"
+src="<%= profileUser.profilePic %>"
+>
+
+<p>
+
+<%= profileUser.bio %>
+
+</p>
+
+<br>
+
+<p>
+Followers:
+<%= profileUser.followers.length %>
+</p>
+
+<p>
+Following:
+<%= profileUser.following.length %>
+</p>
+
+<br>
+
+<% if(
+loggedUser._id.toString() !==
+profileUser._id.toString()
+){ %>
+
+<a href="/follow/<%= profileUser._id %>">
+
+Follow / Unfollow
+
+</a>
+
+<% } %>
+
+<% if(
+loggedUser._id.toString() ===
+profileUser._id.toString()
+){ %>
+
+<a href="/edit-profile">
+
+Edit Profile
+
+</a>
+
+<% } %>
+
+</div>
+
+
+<h2>User Posts</h2>
+
+<% posts.forEach(post=>{ %>
+
+<div class="card">
+
+<p>
+
+<%= post.content %>
+
+</p>
+
+<% if(post.image){ %>
+
+<img
+class="post-image"
+src="<%= post.image %>"
+>
+
+<% } %>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</body>
+</html>
